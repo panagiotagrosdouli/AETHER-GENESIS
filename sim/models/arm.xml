@@ -1,0 +1,12 @@
+<mujoco model="rotary_arm">
+  <option timestep="0.02" gravity="0 0 0" integrator="Euler"/>
+  <worldbody>
+    <body name="arm">
+      <joint name="drive" type="hinge" axis="0 0 1" damping="0.02094827586" frictionloss="0.05586206897"/>
+      <inertial pos="0 0 0" mass="0.6896551724" diaginertia="0.1396551724 0.1396551724 0.1396551724"/>
+      <geom type="capsule" fromto="0 0 0 0.45 0 0" size="0.035" contype="0" conaffinity="0"/>
+      <site name="tip" pos="0.45 0 0" size="0.04"/>
+    </body>
+  </worldbody>
+  <actuator><motor name="motor" joint="drive" gear="0.45" ctrllimited="true" ctrlrange="-1 1"/></actuator>
+</mujoco>
