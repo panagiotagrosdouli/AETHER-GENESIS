@@ -1,0 +1,19 @@
+name: Public simulation checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python research_baseline/benchmark.py --seeds 3 --output /tmp/baseline.csv
+      - run: python -m pip install -r sim/requirements.txt
+      - run: python sim/smoke.py
